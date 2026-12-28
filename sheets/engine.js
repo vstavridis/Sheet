@@ -101,6 +101,16 @@
     return format === "0.00" ? v.toFixed(2) : general(v);
   }
 
+  // Accepts a decimal comma: 140,5 -> 140.5 and 1.234,5 -> 1234.5.
+  // A comma before a dot, or more than one comma, groups thousands: 1,234.5 -> 1234.5.
+  function parse(typed) {
+    const comma = typed.indexOf(",");
+    const decimal = comma > typed.lastIndexOf(".") && comma === typed.lastIndexOf(",");
+    return parseFloat(decimal
+      ? typed.replace(/\./g, "").replace(",", ".")
+      : typed.replace(/,/g, ""));
+  }
+
   // --- sheet ----------------------------------------------------------------
   class Sheet {
     constructor(cells) {
@@ -123,7 +133,7 @@
     // Returns the addresses whose text may have changed.
     set(address, typed) {
       const cell = this.cells[address];
-      const n = parseFloat(typed);
+      const n = parse(typed);
       const value = Number.isNaN(n) ? typed : n;
       cell.typed = typed;
       if (value === cell.value) return [];

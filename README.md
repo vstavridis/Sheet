@@ -5,7 +5,8 @@ One Streamlit app with the two sheets that were published on Publisheet
 
 Click a cell to edit it. Enter, Tab or clicking elsewhere saves it, and the
 results recalculate straight away. Reloading the page restores the starting values.
-Use a **dot** for decimals (`140.5`): as on Publisheet, `140,5` is read as `140`.
+Decimals work with a comma or a dot: `140,5` and `140.5` are the same. (Publisheet
+read `140,5` as `140`.) A single comma is always a decimal, so `1,234` is 1.234.
 
 ## Run it on your computer
 
