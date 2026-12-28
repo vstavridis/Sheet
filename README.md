@@ -8,11 +8,13 @@ results recalculate straight away. Reloading the page restores the starting valu
 Decimals work with a comma or a dot: `140,5` and `140.5` are the same. (Publisheet
 read `140,5` as `140`.) A single comma is always a decimal, so `1,234` is 1.234.
 
-## Notes, Print and Slack (Slitting Plan)
+## Slitting Plan: boxes, notes and Slack
 
-Under the sheet there is a notes box, a **Print** button (opens the browser's print
-window) and a **Slack** button, which posts a picture of the sheet and its notes to the
-channel chosen beside it. Notes, like the numbers, are cleared when the page reloads.
+A weight box appears only when its slit has a width; empty ones are hidden.
+
+Under the sheet there is a notes box and a Slack button, which posts a picture of the
+sheet and its notes to the channel in the secrets. Notes, like the numbers, are cleared
+when the page reloads.
 
 Slack needs these secrets (on Streamlit: app **Settings > Secrets**; on your computer:
 `.streamlit/secrets.toml`, which git ignores). Never put a real token in the repository.
@@ -21,13 +23,10 @@ Slack needs these secrets (on Streamlit: app **Settings > Secrets**; on your com
 [slack]
 bot_token = "..."
 channel = "communication"
-SLACK_QUOTE_CHANNEL = "Printer"
-SLACK_BOT_TOKEN = "..."
 ```
 
-`bot_token` posts to `channel`, and `SLACK_BOT_TOKEN` posts to `SLACK_QUOTE_CHANNEL`.
-Each bot needs the permissions `files:write` and `channels:read` (plus `groups:read` for
-private channels) and must be invited to its channel with `/invite`.
+The bot needs the permissions `files:write` and `channels:read` (plus `groups:read` for a
+private channel) and must be invited to the channel with `/invite`.
 
 ## Run it on your computer
 
@@ -51,7 +50,7 @@ streamlit run app.py
 - `sheets/*.json`: starting values and Excel formulas; edit these to change a sheet
 - `sheets/*.html`, `sheets/*.css`: the look of each sheet
 - `sheets/engine.js`: calculation, number formatting and cell editing
-- `sheets/index.html`, `sheets/tools.js`, `sheets/tools.css`: notes, Print and Slack buttons
+- `sheets/index.html`, `sheets/tools.js`, `sheets/tools.css`: empty boxes, notes and Slack button
 - `slack_share.py`: sends the picture to Slack
 - `tests/`: `node --test tests/engine.test.js` replays 210 edits recorded on the live
   Publisheet pages; `python -m pytest` checks the Slack part

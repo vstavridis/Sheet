@@ -1,4 +1,4 @@
-/* Notes, Print and Slack, in the look of the Slitting Plan sheet. */
+/* Notes and Slack, in the look of the Slitting Plan sheet. */
 #table .my-5 { margin-bottom: 2rem !important; }
 .notes, .tools { max-width: 988px; margin: 0 auto; padding: 0 15px; font: 20px/1.4 Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 .notes label { display: inline-block; padding: 0 12px; font-weight: bold; color: #fff; background: #a5a5a5; border: 3px double #3f3f3f; }
@@ -7,24 +7,24 @@
 .notes textarea:focus { outline: 2px solid #0b6e3a; outline-offset: -2px; }
 .notes-text { display: none; white-space: pre-wrap; overflow-wrap: anywhere; }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 16px; padding-bottom: 20px; }
-.tools button, .tools select { min-height: 44px; padding: 4px 20px; font: inherit; border: 1px solid #3f3f3f; border-radius: 0; background: #fff; color: #000; cursor: pointer; }
-.tools button { font-weight: bold; }
-.tools button:hover { background: #ededed; }
-.tools button:disabled { color: #767676; cursor: default; }
-.tools :focus-visible { outline: 2px solid #0b6e3a; outline-offset: 2px; }
+#slack { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.14); cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+#slack:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 5px 14px rgba(0, 0, 0, 0.2); }
+#slack:active { transform: scale(0.95); }
+#slack:disabled { cursor: default; transform: none; }
+#slack:disabled svg { animation: sending 1s linear infinite; }
+#slack:focus-visible { outline: 2px solid #0b6e3a; outline-offset: 3px; }
+@keyframes sending { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #slack { transition: none; } #slack:disabled svg { animation: none; opacity: 0.4; } }
 #status.bad { color: #b3261e; }
 
-/* The picture for Slack and the printed page: no buttons, notes as plain text. */
+/* The picture for Slack: notes as plain text, all of the table. */
 .picture textarea, .picture .notes.empty { display: none; }
 .picture .notes-text { display: block; }
 .picture .table-container { overflow: visible; }
 
-@page { size: A4 landscape; margin: 10mm; }
-@media print {
-  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  #page { zoom: 0.8; } /* sheet and notes on one page */
-  .tools, .notes textarea, .notes.empty { display: none; }
-  .notes-text { display: block; }
-  .table-container { overflow: visible; }
-  .table-container tbody .excel-cell-editable { box-shadow: none !important; }
-}
+/* Coil boxes that are not used (see drawBoxes in tools.js). */
+#table .unused { visibility: hidden; }
+#table .no-top { border-top-style: none; }
+#table .no-bottom { border-bottom-style: none; }
+#table .no-left { border-left-style: none; }
+#table .no-right { border-right-style: none; }

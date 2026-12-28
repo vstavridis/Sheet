@@ -21,23 +21,14 @@ HELP = {
 }
 
 
-def channels() -> dict[str, str]:
-    """Return {channel name: bot token} for each channel in the secrets."""
+def settings() -> tuple[str, str] | None:
+    """Return the (channel name, bot token) from the secrets, if both are there."""
     try:
-        secrets = st.secrets.to_dict()
+        cfg = st.secrets.to_dict().get("slack", {})
     except FileNotFoundError:
-        return {}
-    # Works whether the SLACK_* names are inside [slack] or above it.
-    cfg = {**secrets, **secrets.get("slack", {})}
-    tokens = cfg.get("bot_token"), cfg.get("SLACK_BOT_TOKEN")
-    found = {}
-    for name, token in (
-        (cfg.get("channel"), tokens[0] or tokens[1]),
-        (cfg.get("SLACK_QUOTE_CHANNEL"), tokens[1] or tokens[0]),
-    ):
-        if name and token:
-            found.setdefault(name.lstrip("#"), token)
-    return found
+        return None
+    channel, token = cfg.get("channel"), cfg.get("bot_token")
+    return (channel.lstrip("#"), token) if channel and token else None
 
 
 def channel_id(client: WebClient, name: str) -> str:
@@ -64,13 +55,14 @@ def channel_id(client: WebClient, name: str) -> str:
     return found
 
 
-def send(image: str, name: str, title: str) -> dict:
+def send(image: str, title: str) -> dict:
     """Post the PNG data URL to the channel. Returns {"ok": ..., "text": ...}."""
-    token = channels().get(name)
-    if not token:
+    slack = settings()
+    if not slack:
         return {"ok": False, "text": "Slack is not set up yet. Add the [slack] section to the app's secrets."}
     if not image.startswith(PNG_PREFIX) or len(image) > MAX_BYTES:
         return {"ok": False, "text": "The picture could not be made. Try again."}
+    name, token = slack
     client = WebClient(token=token)
     try:
         client.files_upload_v2(

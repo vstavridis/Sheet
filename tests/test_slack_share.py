@@ -41,28 +41,27 @@ def slack(monkeypatch):
     monkeypatch.setattr(Client, "sent", [])
 
 
-def test_each_channel_uses_its_own_token():
-    assert slack_share.send(IMAGE, "communication", "t") == {"ok": True, "text": "Sent to #communication"}
-    assert slack_share.send(IMAGE, "Printer", "t")["ok"]
-    assert Client.sent == [("A", "C1", b"png"), ("B", "C2", b"png")]
+def test_sends_to_the_channel_in_the_secrets():
+    assert slack_share.send(IMAGE, "t") == {"ok": True, "text": "Sent to #communication"}
+    assert Client.sent == [("A", "C1", b"png")]
 
 
-def test_names_above_the_slack_section(monkeypatch):
-    monkeypatch.setattr(slack_share.st, "secrets", Secrets(SLACK_QUOTE_CHANNEL="#Printer", SLACK_BOT_TOKEN="B"))
-    assert slack_share.channels() == {"Printer": "B"}
+def test_finds_a_private_channel(monkeypatch):
+    monkeypatch.setattr(slack_share.st, "secrets", Secrets(slack={"bot_token": "A", "channel": "#printer"}))
+    assert slack_share.send(IMAGE, "t")["ok"]
+    assert Client.sent == [("A", "C2", b"png")]
 
 
 def test_no_secrets(monkeypatch):
     monkeypatch.setattr(slack_share.st, "secrets", Secrets())
-    assert "not set up" in slack_share.send(IMAGE, "", "t")["text"]
+    assert "not set up" in slack_share.send(IMAGE, "t")["text"]
 
 
-def test_only_configured_channels_and_pictures():
-    assert not slack_share.send(IMAGE, "general", "t")["ok"]
-    assert not slack_share.send("data:text/html;base64,AA", "Printer", "t")["ok"]
+def test_only_pictures():
+    assert not slack_share.send("data:text/html;base64,AA", "t")["ok"]
     assert Client.sent == []
 
 
 def test_slack_errors_are_explained(monkeypatch):
     monkeypatch.setattr(Client, "error", {"error": "missing_scope", "needed": "files:write"})
-    assert "files:write" in slack_share.send(IMAGE, "Printer", "t")["text"]
+    assert "files:write" in slack_share.send(IMAGE, "t")["text"]

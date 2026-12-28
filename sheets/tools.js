@@ -1,4 +1,4 @@
-// Slitting Plan page: draws the sheet, then adds notes, Print and Slack.
+// Slitting Plan page: draws the sheet, hides empty boxes, adds notes and Slack.
 // Talks to app.py with Streamlit's component messages.
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -14,6 +14,44 @@
     $("status").classList.toggle("bad", !!bad);
   }
 
+  // The two rows of weight boxes: column pairs, and the rows each box covers.
+  const BOX_COLUMNS = ["GH", "IJ", "KL", "MN"];
+  const BOX_ROWS = [[8, 9, 10], [12, 13, 14]];
+
+  // Shows only the boxes that have a width. Neighbours share a line, so a line
+  // goes away only when the boxes on both sides of it are hidden.
+  function drawBoxes(sheet) {
+    const td = (column, row) => document.querySelector(`[data-cell="${column}${row}"]`);
+    for (const rows of BOX_ROWS) {
+      const [top, width, bottom] = rows;
+      const used = BOX_COLUMNS.map(([column]) => sheet.get(column + width) !== 0);
+      BOX_COLUMNS.forEach(([left, right], i) => {
+        for (const row of rows) {
+          td(left, row).classList.toggle("unused", !used[i]);
+          td(right, row).classList.toggle("unused", !used[i]);
+          td(left, row).classList.toggle("no-left", !used[i] && !used[i - 1]);
+          td(right, row).classList.toggle("no-right", !used[i] && !used[i + 1]);
+        }
+        for (const column of [left, right]) {
+          td(column, top - 1).classList.toggle("no-bottom", !used[i]);
+          td(column, top).classList.toggle("no-top", !used[i]);
+          td(column, bottom).classList.toggle("no-bottom", !used[i]);
+          td(column, bottom + 1)?.classList.toggle("no-top", !used[i]);
+        }
+      });
+      // The Width and Weight labels, when the whole row is empty.
+      const empty = !used.includes(true);
+      for (const row of rows) {
+        td("F", row).classList.toggle("unused", empty);
+        td("E", row).classList.toggle("no-right", empty);
+        for (const side of ["top", "right", "bottom", "left"])
+          td("F", row).classList.toggle("no-" + side, empty);
+      }
+      td("F", bottom + 1)?.classList.toggle("no-top", empty);
+      td("F", top).classList.toggle("no-right", !used[0]);
+    }
+  }
+
   function updateNotes() {
     notes.style.height = "auto";
     notes.style.height = notes.scrollHeight + 2 + "px";
@@ -25,16 +63,14 @@
     $("sheet-css").textContent = args.css;
     document.querySelector("h1.title").textContent = args.title;
     $("table").innerHTML = args.table;
-    SheetEngine.mount(args.cells);
-    for (const name of args.channels) $("channel").add(new Option("#" + name, name));
-    $("channel").hidden = args.channels.length < 2;
+    SheetEngine.mount(args.cells, drawBoxes);
     updateNotes();
     new ResizeObserver(() =>
       tell("streamlit:setFrameHeight", { height: document.body.offsetHeight })
     ).observe(document.body);
   }
 
-  // Draws the page (without the buttons) into a PNG, always at least desktop width.
+  // Draws the page (without the button) into a PNG, always at least desktop width.
   async function picture() {
     ownCss = ownCss || (await (await fetch("tools.css")).text());
     const body = document.createElement("body");
@@ -72,7 +108,6 @@
 
   notes.addEventListener("input", updateNotes);
   window.addEventListener("resize", updateNotes);
-  $("print").addEventListener("click", () => window.print());
   $("slack").addEventListener("click", async () => {
     $("slack").disabled = true;
     status("Sending…");
@@ -81,7 +116,7 @@
       waitingFor = String(Date.now());
       tell("streamlit:setComponentValue", {
         dataType: "json",
-        value: { id: waitingFor, image, channel: $("channel").value },
+        value: { id: waitingFor, image },
       });
     } catch (e) {
       $("slack").disabled = false;

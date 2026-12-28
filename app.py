@@ -26,7 +26,6 @@ def load(name: str) -> dict:
 def show_slitting_plan(sheet: dict) -> None:
     request = slitting_page(
         **sheet,
-        channels=list(slack_share.channels()),
         result=st.session_state.get("slack_result"),
         key="slitting-plan",
         default=None,
@@ -34,7 +33,7 @@ def show_slitting_plan(sheet: dict) -> None:
     # The page keeps its last request, so send each one only once.
     if request and request["id"] != st.session_state.get("slack_done"):
         st.session_state.slack_done = request["id"]
-        result = slack_share.send(request["image"], request["channel"], sheet["title"])
+        result = slack_share.send(request["image"], sheet["title"])
         st.session_state.slack_result = {"id": request["id"], **result}
         st.rerun()
 

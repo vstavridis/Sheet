@@ -169,7 +169,8 @@
   }
 
   // --- page: click a cell to edit; Enter, Tab or clicking away saves --------
-  function mount(cells) {
+  // onChange(sheet) runs at the start and after every edit.
+  function mount(cells, onChange = () => {}) {
     const sheet = new Sheet(cells);
     const textBox = (a) => document.querySelector(`[data-cell="${a}"] .excel-cell-content > *`);
     const show = (a) => {
@@ -194,6 +195,7 @@
         const changed = sheet.set(a, input.value);
         show(a);
         changed.forEach(show);
+        onChange(sheet);
       }, { once: true });
     }
 
@@ -201,6 +203,7 @@
       td.addEventListener("click", () => {
         if (!td.classList.contains("excel-cell-editing")) edit(td);
       }));
+    onChange(sheet);
   }
 
   const api = { Sheet, mount };
