@@ -1,0 +1,117 @@
+.form-control:focus { box-shadow: rgba(100, 65, 164, 0.4) 0px 0px 5px; }
+:root { --blue: #007bff; --indigo: #6610f2; --purple: #593196; --pink: #e83e8c; --red: #fc3939; --orange: #fd7e14; --yellow: #efa31d; --green: #13b955; --teal: #20c997; --cyan: #009cdc; --white: #fff; --gray: #868e96; --gray-dark: #343a40; --primary: #217359; --secondary: white; --success: #13b955; --info: #009cdc; --warning: #efa31d; --danger: #fc3939; --light: #ededed; --dark: #17141f; --breakpoint-xs: 0; --breakpoint-sm: 576px; --breakpoint-md: 768px; --breakpoint-lg: 992px; --breakpoint-xl: 1200px; --font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; --font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+*, ::before, ::after { box-sizing: border-box; }
+html { font-family: sans-serif; line-height: 1.15; text-size-adjust: 100%; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); }
+body { margin: 0px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; font-size: 0.875rem; font-weight: 400; line-height: 1.5; color: rgb(68, 68, 68); text-align: left; background-color: rgb(255, 255, 255); }
+h1 { margin-top: 0px; margin-bottom: 0.5rem; }
+table { border-collapse: collapse; }
+input { margin: 0px; font-family: inherit; font-size: inherit; line-height: inherit; }
+input { overflow: visible; }
+::-webkit-file-upload-button { font: inherit; appearance: button; }
+h1 { margin-bottom: 0.5rem; font-weight: 500; line-height: 1.2; }
+h1 { font-size: 2.1875rem; }
+.container, .container-fluid { width: 100%; padding-right: 15px; padding-left: 15px; margin-right: auto; margin-left: auto; }
+@media (min-width: 576px) {
+.container { max-width: 540px; }
+}
+@media (min-width: 768px) {
+.container { max-width: 720px; }
+}
+@media (min-width: 992px) {
+.container { max-width: 960px; }
+}
+@media (min-width: 1200px) {
+.container { max-width: 1140px; }
+}
+.row { display: flex; flex-wrap: wrap; margin-right: -15px; margin-left: -15px; }
+.col { position: relative; width: 100%; padding-right: 15px; padding-left: 15px; }
+.col { flex-basis: 0px; flex-grow: 1; max-width: 100%; }
+.table { width: 100%; margin-bottom: 1rem; color: rgb(68, 68, 68); }
+.table td { padding: 0.75rem; vertical-align: top; border-top: 1px solid rgba(0, 0, 0, 0.05); }
+.form-control { display: block; width: 100%; height: calc(1.5em + 2px + 0.75rem); padding: 0.375rem 0.75rem; font-size: 0.875rem; font-weight: 400; line-height: 1.5; color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); background-clip: padding-box; border: 1px solid rgb(203, 200, 208); border-radius: 0px; transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+.form-control { transition: none; }
+}
+.form-control:focus { color: rgb(68, 68, 68); background-color: rgb(255, 255, 255); border-color: rgb(33, 115, 89); outline: 0px; box-shadow: rgba(33, 115, 89, 0.25) 0px 0px 0px 0.2rem; }
+.form-control::placeholder { color: rgb(134, 142, 150); opacity: 1; }
+.d-flex { display: flex !important; }
+.flex-column { flex-direction: column !important; }
+.w-auto { width: auto !important; }
+.h-100 { height: 100% !important; }
+.my-5 { margin-top: 3rem !important; }
+.my-5 { margin-bottom: 3rem !important; }
+.mx-auto { margin-right: auto !important; }
+.mx-auto { margin-left: auto !important; }
+@media (min-width: 1200px) {
+.container-excel-webpage { max-width: 960px; }
+}
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; margin: 0px; -webkit-font-smoothing: antialiased; }
+.container-excel-webpage h1 { margin-top: 30px; }
+.container-excel-webpage h1.title { font-size: 2.7rem; margin-top: 0px; }
+.table-container { overflow-x: auto; }
+.table-container .excel-cell { white-space: pre-wrap; padding: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; }
+.body .table-container .excel-range .excel-cell.dynamic-width .excel-cell-content { left: unset; right: unset; }
+.body .table-container .excel-range .excel-cell.static-width.can-overflow-right .excel-cell-content, .body .table-container .excel-range .excel-cell.static-width.can-overflow-left .excel-cell-content { overflow: visible; }
+.table-container .excel-range { table-layout: fixed; line-height: 1.4; }
+.table-container .excel-range .content-wrapper { position: relative; width: 100%; height: 100%; }
+.table-container .excel-range .excel-cell-content { display: flex; overflow: hidden; }
+.table-container .excel-range .excel-cell.static-width .excel-cell-content { position: absolute; inset: 0px; z-index: 1; }
+.table-container .excel-range .excel-cell.dynamic-width .excel-cell-content { position: relative; width: 100%; height: 100%; padding-left: 0.17em; padding-right: 0.17em; }
+.table-container table { height: 1px; }
+.table-container tr, .table-container td { height: 100%; }
+.table-container tbody:hover .excel-cell-editable { box-shadow: rgb(102, 102, 102) 0px 0px 4px inset; }
+.table-container tbody .excel-cell-editable.excel-cell-editing { box-shadow: none; padding: 0px; }
+.table-container tbody .excel-cell-editable.excel-cell-editing input[type="text"] { height: 100%; position: absolute; inset: 0px; font-size: inherit; line-height: 1em; padding: 0.1em; border: 2px solid rgb(11, 110, 58); box-shadow: none; }
+
+.body .css-vrd3jd { height: 37.25px; width: 340.2px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border-bottom: 2px solid rgb(0, 0, 0); }
+.body .css-7xwtai { -webkit-box-pack: start; justify-content: flex-start; padding-left: 0.17em; right: unset; align-items: flex-end; white-space: nowrap; }
+.body .css-1nad80f { height: 37.25px; width: 127.2px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); }
+.body .css-v2jf56 { height: 37.25px; width: 57.6px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); }
+.body .css-kgfz2h { height: 37.25px; width: 284.4px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); }
+.body .css-1dkz5bb { height: 37.25px; width: 48px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); }
+.body .css-z4mg9c { height: 37.25px; width: 238.8px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border-bottom: 2px solid rgb(0, 0, 0); }
+.body .css-1iu6lzg { height: 37.25px; width: 340.2px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-weight: bold; font-size: 28px; background-color: rgb(255, 217, 102); border: 2px solid rgb(0, 0, 0); }
+.body .css-164rkcl { -webkit-box-pack: start; justify-content: flex-start; padding-left: 0.17em; align-items: flex-end; white-space: nowrap; right: -517.2px; }
+.body .css-yklhfu { height: 37.25px; width: 127.2px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border-left: 2px solid rgb(0, 0, 0); border-bottom: 2px solid rgb(0, 0, 0); }
+.body .css-gz5mzf { -webkit-box-pack: start; justify-content: flex-start; padding-left: 0.17em; align-items: flex-end; white-space: nowrap; right: -390px; }
+.body .css-1qyen2y { -webkit-box-pack: start; justify-content: flex-start; padding-left: 0.17em; align-items: flex-end; white-space: nowrap; right: -332.4px; }
+.body .css-9s9xc2 { -webkit-box-pack: start; justify-content: flex-start; padding-left: 0.17em; align-items: flex-end; white-space: nowrap; right: -48px; }
+.body .css-1go270n { height: 37.25px; width: 48px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border-right: 2px solid rgb(0, 0, 0); }
+.body .css-1iageht { -webkit-box-pack: start; justify-content: flex-start; padding-left: 0.17em; align-items: flex-end; white-space: nowrap; right: 0px; }
+.body .css-1dofhhc { height: 37.25px; width: 238.8px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-weight: bold; font-size: 28px; background-color: rgb(48, 84, 150); border-left: 2px solid rgb(0, 0, 0); border-right: 2px solid rgb(0, 0, 0); border-top: 2px solid rgb(0, 0, 0); }
+.body .css-1jdhhx7 { -webkit-box-pack: center; justify-content: center; align-items: flex-end; white-space: nowrap; clip-path: inset(0px -1e+06px 0px -517.2px); overflow: visible; }
+.body .css-1xzb69m { height: 37.25px; width: 48px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border-left: 2px solid rgb(0, 0, 0); }
+.body .css-x2b7nr { height: 37.25px; width: 340.2px; min-width: auto; color: rgb(255, 255, 255); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-weight: bold; font-size: 28px; background-color: rgb(22, 22, 22); border: 2px solid rgb(0, 0, 0); }
+.body .css-bqgpne { -webkit-box-pack: center; justify-content: center; align-items: flex-end; white-space: nowrap; clip-path: inset(0px 0px 0px -1e+06px); overflow: visible; }
+.body .css-172wcvl { height: 37.25px; width: 127.2px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border: 2px solid rgb(0, 0, 0); }
+.body .css-1l7zo5 { -webkit-box-pack: end; justify-content: flex-end; text-align: right; padding-right: 0.17em; align-items: flex-end; white-space: nowrap; left: 0px; }
+.body .css-10eueiw { height: 37.25px; width: 57.6px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border-left: 2px solid rgb(0, 0, 0); }
+.body .css-1wfcbi2 { height: 37.25px; width: 238.8px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-weight: bold; font-size: 28px; background-color: rgb(128, 128, 128); border-left: 2px solid rgb(0, 0, 0); border-right: 2px solid rgb(0, 0, 0); border-bottom: 2px solid rgb(0, 0, 0); }
+.body .css-yikng1 { -webkit-box-pack: end; justify-content: flex-end; text-align: right; padding-right: 0.17em; align-items: flex-end; white-space: nowrap; left: -390px; }
+.body .css-15tuxss { height: 37.25px; width: 238.8px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border-top: 2px solid rgb(0, 0, 0); border-bottom: 2px solid rgb(0, 0, 0); }
+.body .css-1vamuyo { -webkit-box-pack: start; justify-content: flex-start; padding-left: 0.17em; align-items: flex-end; white-space: nowrap; right: -284.4px; }
+.body .css-fq3kk1 { height: 37.25px; width: 284.4px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border-bottom: 2px solid rgb(0, 0, 0); }
+.body .css-m2vxqz { -webkit-box-pack: center; justify-content: center; align-items: flex-end; white-space: nowrap; clip-path: inset(0px -1e+06px 0px 0px); overflow: visible; }
+.body .css-1ucat17 { height: 37.25px; width: 57.6px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border-left: 2px solid rgb(0, 0, 0); border-right: 2px solid rgb(0, 0, 0); }
+.body .css-166ecpk { height: 37.25px; width: 284.4px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-weight: bold; font-size: 28px; background-color: rgb(48, 84, 150); border-left: 2px solid rgb(0, 0, 0); border-right: 2px solid rgb(0, 0, 0); border-top: 2px solid rgb(0, 0, 0); }
+.body .css-1oh4ztk { -webkit-box-pack: center; justify-content: center; align-items: flex-end; white-space: nowrap; clip-path: inset(0px -48px 0px -57.6px); overflow: visible; }
+.body .css-xev3rc { height: 37.25px; width: 48px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border-left: 2px solid rgb(0, 0, 0); border-right: 2px solid rgb(0, 0, 0); }
+.body .css-rb7vdo { -webkit-box-pack: end; justify-content: flex-end; text-align: right; padding-right: 0.17em; align-items: flex-end; white-space: nowrap; left: -48px; }
+.body .css-1dihzki { -webkit-box-pack: start; justify-content: flex-start; padding-left: 0.17em; align-items: flex-end; white-space: nowrap; right: -184.8px; }
+.body .css-14mzkvo { height: 37.25px; width: 127.2px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border-left: 2px solid rgb(0, 0, 0); border-top: 2px solid rgb(0, 0, 0); border-bottom: 2px solid rgb(0, 0, 0); }
+.body .css-1rjwgtj { -webkit-box-pack: start; justify-content: flex-start; padding-left: 0.17em; align-items: flex-end; white-space: nowrap; right: -57.6px; }
+.body .css-18vqk8p { height: 37.25px; width: 57.6px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border-right: 2px solid rgb(0, 0, 0); }
+.body .css-1h2xxoo { height: 37.25px; width: 284.4px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-weight: bold; font-size: 28px; background-color: rgb(128, 128, 128); border-left: 2px solid rgb(0, 0, 0); border-right: 2px solid rgb(0, 0, 0); border-bottom: 2px solid rgb(0, 0, 0); }
+.body .css-2wiv3x { -webkit-box-pack: end; justify-content: flex-end; text-align: right; padding-right: 0.17em; align-items: flex-end; white-space: nowrap; left: -184.8px; }
+.body .css-1tqbvfm { height: 37.25px; width: 284.4px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 28px; background-color: rgb(128, 128, 128); border-top: 2px solid rgb(0, 0, 0); }
+.body .css-ycu26e { height: 37.25px; width: 238.8px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 11px; background-color: rgb(128, 128, 128); border-top: 2px solid rgb(0, 0, 0); border-bottom: 2px solid rgb(0, 0, 0); }
+.body .css-xg7cjj { -webkit-box-pack: center; justify-content: center; align-items: flex-end; white-space: nowrap; clip-path: inset(0px -1e+06px 0px -390px); overflow: visible; }
+.body .css-17w7vt7 { height: 14.5px; width: 340.2px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 11px; background-color: rgb(128, 128, 128); border-top: 2px solid rgb(0, 0, 0); }
+.body .css-ai5te8 { height: 14.5px; width: 127.2px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 11px; background-color: rgb(128, 128, 128); border-top: 2px solid rgb(0, 0, 0); }
+.body .css-g3pvyr { height: 14.5px; width: 57.6px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 11px; background-color: rgb(128, 128, 128); }
+.body .css-12v8rj5 { height: 14.5px; width: 284.4px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 11px; background-color: rgb(128, 128, 128); }
+.body .css-1dg6km4 { height: 14.5px; width: 48px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 11px; background-color: rgb(128, 128, 128); }
+.body .css-15du9on { height: 14.5px; width: 238.8px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 11px; background-color: rgb(128, 128, 128); border-top: 2px solid rgb(0, 0, 0); }
+.body .css-16sxj03 { height: 14.5px; width: 340.2px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 11px; background-color: rgb(128, 128, 128); }
+.body .css-xgncew { height: 14.5px; width: 127.2px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 11px; background-color: rgb(128, 128, 128); }
+.body .css-19cle9a { height: 14.5px; width: 238.8px; min-width: auto; color: rgb(0, 0, 0); font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 11px; background-color: rgb(128, 128, 128); }

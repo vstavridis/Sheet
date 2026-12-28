@@ -1,0 +1,449 @@
+{
+ "title": "Slitting Plan",
+ "cells": {
+  "A3": {
+   "value": 140,
+   "text": "140",
+   "format": "General",
+   "editable": true
+  },
+  "B3": {
+   "value": 5,
+   "text": "5",
+   "format": "General",
+   "editable": true
+  },
+  "C3": {
+   "value": 700,
+   "text": "700",
+   "format": "General",
+   "formula": "=A3*B3"
+  },
+  "G3": {
+   "value": 1,
+   "text": "1,00",
+   "format": "0.00",
+   "editable": true
+  },
+  "H3": {
+   "value": 9.8125,
+   "text": "9,8125",
+   "format": "General",
+   "formula": "=(G3*G4*7.85)/1000"
+  },
+  "A4": {
+   "value": 180,
+   "text": "180",
+   "format": "General",
+   "editable": true
+  },
+  "B4": {
+   "value": 3,
+   "text": "3",
+   "format": "General",
+   "editable": true
+  },
+  "C4": {
+   "value": 540,
+   "text": "540",
+   "format": "General",
+   "formula": "=A4*B4"
+  },
+  "G4": {
+   "value": 1250,
+   "text": "1250",
+   "format": "General",
+   "editable": true
+  },
+  "H4": {
+   "value": 560.509554140127,
+   "text": "560,5095541",
+   "format": "General",
+   "formula": "=G5/((G3*G4*7.85*1000)/1000000)"
+  },
+  "A5": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "editable": true
+  },
+  "B5": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "editable": true
+  },
+  "C5": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=A5*B5"
+  },
+  "G5": {
+   "value": 5500,
+   "text": "5500",
+   "format": "General",
+   "editable": true
+  },
+  "A6": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "editable": true
+  },
+  "B6": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "editable": true
+  },
+  "C6": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=A6*B6"
+  },
+  "A7": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "editable": true
+  },
+  "B7": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "editable": true
+  },
+  "C7": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=A7*B7"
+  },
+  "A8": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "editable": true
+  },
+  "B8": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "editable": true
+  },
+  "C8": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=A8*B8"
+  },
+  "G8": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "formula": "=G3"
+  },
+  "H8": {
+   "value": 5.495,
+   "text": "5,495",
+   "format": "General",
+   "formula": "=(G8*G9*7.85)/1000"
+  },
+  "I8": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "formula": "=G3"
+  },
+  "J8": {
+   "value": 4.239,
+   "text": "4,239",
+   "format": "General",
+   "formula": "=(I8*I9*7.85)/1000"
+  },
+  "K8": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "formula": "=G3"
+  },
+  "L8": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=(K8*K9*7.85)/1000"
+  },
+  "M8": {
+   "value": 1,
+   "text": "1,00",
+   "format": "0.00",
+   "formula": "=G3"
+  },
+  "N8": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=(M8*M9*7.85)/1000"
+  },
+  "A9": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "editable": true
+  },
+  "B9": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "editable": true
+  },
+  "C9": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=A9*B9"
+  },
+  "G9": {
+   "value": 700,
+   "text": "700",
+   "format": "General",
+   "formula": "=C3"
+  },
+  "H9": {
+   "value": 560.509554140127,
+   "text": "560,5095541",
+   "format": "General",
+   "formula": "=G10/((G8*G9*7.85*1000)/1000000)"
+  },
+  "I9": {
+   "value": 540,
+   "text": "540",
+   "format": "General",
+   "formula": "=C4"
+  },
+  "J9": {
+   "value": 560.509554140127,
+   "text": "560,5095541",
+   "format": "General",
+   "formula": "=I10/((I8*I9*7.85*1000)/1000000)"
+  },
+  "K9": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=C5"
+  },
+  "L9": {
+   "value": "#DIV/0!",
+   "text": "#DIV/0!",
+   "format": "General",
+   "formula": "=K10/((K8*K9*7.85*1000)/1000000)"
+  },
+  "M9": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=C6"
+  },
+  "N9": {
+   "value": "#DIV/0!",
+   "text": "#DIV/0!",
+   "format": "General",
+   "formula": "=M10/((M8*M9*7.85*1000)/1000000)"
+  },
+  "A10": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "editable": true
+  },
+  "B10": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "editable": true
+  },
+  "C10": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=A10*B10"
+  },
+  "G10": {
+   "value": 3080,
+   "text": "3080",
+   "format": "General",
+   "formula": "=H8*H4"
+  },
+  "I10": {
+   "value": 2376,
+   "text": "2376",
+   "format": "General",
+   "formula": "=J8*H9"
+  },
+  "K10": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=L8*H9"
+  },
+  "M10": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=N8*H9"
+  },
+  "C11": {
+   "value": 1240,
+   "text": "1240",
+   "format": "General",
+   "formula": "=SUM(C3:C10)"
+  },
+  "G12": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "formula": "=G3"
+  },
+  "H12": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=(G12*G13*7.85)/1000"
+  },
+  "I12": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "formula": "=G3"
+  },
+  "J12": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=(I12*I13*7.85)/1000"
+  },
+  "K12": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "formula": "=G3"
+  },
+  "L12": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=(K12*K13*7.85)/1000"
+  },
+  "M12": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "formula": "=K12"
+  },
+  "N12": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=(M12*M13*7.85)/1000"
+  },
+  "B13": {
+   "value": 0.0785,
+   "text": "0,0785",
+   "format": "General",
+   "formula": "=(G3*A14*7.85)/1000"
+  },
+  "G13": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=C7"
+  },
+  "H13": {
+   "value": "#DIV/0!",
+   "text": "#DIV/0!",
+   "format": "General",
+   "formula": "=G14/((G12*G13*7.85*1000)/1000000)"
+  },
+  "I13": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=C8"
+  },
+  "J13": {
+   "value": "#DIV/0!",
+   "text": "#DIV/0!",
+   "format": "General",
+   "formula": "=I14/((I12*I13*7.85*1000)/1000000)"
+  },
+  "K13": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=C9"
+  },
+  "L13": {
+   "value": "#DIV/0!",
+   "text": "#DIV/0!",
+   "format": "General",
+   "formula": "=K14/((K12*K13*7.85*1000)/1000000)"
+  },
+  "M13": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=C10"
+  },
+  "N13": {
+   "value": "#DIV/0!",
+   "text": "#DIV/0!",
+   "format": "General",
+   "formula": "=M14/((M12*M13*7.85*1000)/1000000)"
+  },
+  "A14": {
+   "value": 10,
+   "text": "10",
+   "format": "General",
+   "formula": "=G4-C11"
+  },
+  "B14": {
+   "value": 44,
+   "text": "44",
+   "format": "General",
+   "formula": "=H4*B13"
+  },
+  "C14": {
+   "value": 0.8,
+   "text": "0,8",
+   "format": "General",
+   "formula": "=(B14/G5)*100"
+  },
+  "G14": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=H9*H12"
+  },
+  "I14": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=J12*H9"
+  },
+  "K14": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=L12*H9"
+  },
+  "M14": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=N12*H9"
+  }
+ }
+}

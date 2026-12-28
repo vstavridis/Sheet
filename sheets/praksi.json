@@ -1,0 +1,83 @@
+{
+ "title": "Ypologismos",
+ "cells": {
+  "B3": {
+   "value": 1,
+   "text": "1",
+   "format": "General",
+   "editable": true
+  },
+  "F3": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=AVERAGE(B8)/D7"
+  },
+  "B4": {
+   "value": 1000,
+   "text": "1000",
+   "format": "General",
+   "editable": true
+  },
+  "B5": {
+   "value": 1000,
+   "text": "1000",
+   "format": "General",
+   "editable": true
+  },
+  "B6": {
+   "value": 7.85,
+   "text": "7,85",
+   "format": "General",
+   "editable": true
+  },
+  "F6": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=B9*D7"
+  },
+  "D7": {
+   "value": 7.85,
+   "text": "7,85",
+   "format": "General",
+   "formula": "=PRODUCT(B3:B6)/1000000"
+  },
+  "B8": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "editable": true
+  },
+  "B9": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "editable": true
+  },
+  "F9": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=B12*D7"
+  },
+  "B11": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "editable": true
+  },
+  "B12": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "editable": true
+  },
+  "F12": {
+   "value": 0,
+   "text": "0",
+   "format": "General",
+   "formula": "=AVERAGE(B11)/D7"
+  }
+ }
+}
