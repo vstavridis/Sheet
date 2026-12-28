@@ -1,1 +1,2 @@
 streamlit>=1.69,<2
+slack_sdk>=3.27,<4

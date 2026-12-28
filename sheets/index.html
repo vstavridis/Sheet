@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<style id="sheet-css"></style>
+<link rel="stylesheet" href="tools.css"></head>
+<body class="body">
+<div id="page">
+<div class="container-excel-webpage container"><h1 class="title"></h1></div>
+<div id="table"></div>
+<div class="notes"><label for="notes">Notes</label>
+<textarea id="notes" rows="4"></textarea>
+<div class="notes-text"></div></div>
+</div>
+<div class="tools">
+<button id="print" type="button">Print</button>
+<button id="slack" type="button">Slack</button>
+<select id="channel" aria-label="Slack channel"></select>
+<span id="status" role="status"></span>
+</div>
+<script src="engine.js"></script>
+<script src="tools.js"></script>
+</body></html>
